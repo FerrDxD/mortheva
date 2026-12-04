@@ -1,0 +1,56 @@
+{
+  "name": "mortheva",
+  "version": "1.0.0",
+  "description": "mortheva - game interface and art-direction design system: HUD and menu patterns, 10-foot sizing, controller input parity, motion safety, an accessibility conformance register, and searchable game design data. Ships with the Thalia director agent.",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "opencode",
+    "cursor",
+    "codex",
+    "gemini",
+    "figcraft",
+    "game-design",
+    "game-ui",
+    "hud",
+    "art-direction",
+    "accessibility"
+  ],
+  "license": "Apache-2.0",
+  "author": "Maulana Ferdi",
+  "homepage": "https://github.com/FerrDxD/mortheva",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FerrDxD/mortheva.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FerrDxD/mortheva/issues"
+  },
+  "bin": {
+    "mortheva-install": "bin/install.js"
+  },
+  "files": [
+    "bin/install.js",
+    "skills",
+    "agents",
+    ".claude-plugin",
+    ".codex-plugin",
+    ".agents",
+    "plugin.json",
+    "README.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "install:local": "node bin/install.js",
+    "install:agent": "node bin/install.js --agent-only",
+    "verify": "node bin/install.js --verify",
+    "uninstall": "node bin/install.js --uninstall",
+    "dry": "node bin/install.js --dry-run",
+    "test": "node bin/install.js --dry-run --dest ./.smoke && python skills/mortheva/scripts/tests/test_search.py"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

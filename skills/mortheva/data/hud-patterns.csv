@@ -1,0 +1,15 @@
+id,name,surface,layout,sizing,interaction,feedback,accessibility
+hud-clue-tray,Clue tray,HUD,"bottom center, 3 slots, hug width",slot height 4.5% of screen height,dashed stamp outline = empty; pin + glyph = filled,fill answers in <=100ms,slot state never hue alone: fill + glyph + count
+hud-focus-mode,Focus mode (hold),HUD,fullscreen overlay,chrome to 8% opacity hold on Shift/LT,release restores; no easing on the fade,instant crossfade <=80ms under reduced motion,must not trap the cursor or the pad
+hud-doc-margin,Document in margins,Narrative,"document 62% of width, HUD in margins",text column <=66ch,HUD never overlaps the text block at any scale step,page turn <=200ms,"text column grows with UI scale; HUD recedes, never covers"
+hud-room-chip,Room / case chip,HUD,"top left, icon + label",label 1.6% of screen height,click = case board shortcut,hover/press feedback <=100ms,"label is text, not icon-only"
+hud-lamp,Cursor lamp,World,radial light 140px at 100%,radius scales with UI scale,L toggles; lamp-off is a first-class mode,no flicker above 3Hz,the flat-lit mode is the accessibility default option
+hud-subtitle,Subtitle / VO captions,Narrative,"bottom, max 2 lines",2.5-3% of screen height; speaker name on its own line,"background plate 70-85% surface, never bare on footage",no per-word animation,scales with UI; speaker + colour both carry identity
+hud-quickwheel,Radial quick wheel,Menu,"8 sectors, deadzone center",outer radius 22% of the smaller screen dimension,right stick or WASD select,sector highlight <=80ms,locks to 1/8 snap; reduced motion = no rotation
+hud-health,Heart / integrity pips,HUD,"top right, segmented","pip 2% of screen height, gap 0.5%","loss animates the pip, not the bar","<=120ms pop, no shake",pips plus a numeric readout; never pips alone
+hud-quest,Objective pin,HUD,world anchor + off-screen arrow,edge marker 3% of screen height,tap to clear / hold to detail,arrow fade <=100ms,direction also readable as text when off-screen
+menu-row,Catalogue menu row,Menu,number / label / caption / hint + hairline,"row 7-9% of screen height, focus band + 3px accent bar",up/down or stick; confirm on A/Enter,"row shift 120ms ease-out, no spring",every row shows PC key and pad button together
+board-clue-card,Case board clue card,Menu,photo-cornered card on linen,card hug; board fits 90% safe box,"Y select, A connect, B cancel",correct link snaps taut with sound; wrong sags,string colour never the only link cue
+board-link,Board link (string),Menu,bezier between anchors,stroke 2px at 1080p reference,drag optional; keyboard path is primary,snap <=120ms,link list is browsable as text for screen readers
+doc-redaction,Redaction bar,Narrative,"solid #1A140D bar, never removable",bar height = text line height,hover reveals DIPENSAHKAN stamp,reveal <=120ms,reveal never gates a required clue; text alternative exists
+doc-selection,Document selection,Narrative,drag = pale brass highlight,highlight 25% accent over paper,double-click selects sentence,highlight instant,magnification optional; keyboard selection equivalent

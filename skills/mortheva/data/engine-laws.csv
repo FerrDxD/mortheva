@@ -1,0 +1,13 @@
+id,surface,call,trap,correct
+el-01,figcraft,instance.setProperties,sets variant AND text properties in one call; variant properties switch variants,put every component property change here; never node.set text on an instance
+el-02,figcraft,edit.duplicate,"a main component's copy is an instance, but duplicating a VARIANT layer makes a new variant that loses its property bindings",duplicate the set (or instance.create) and set properties; never copy variant layers
+el-03,figcraft,design.audit {scope:'page'},"editing a master on _components makes that page current, so page scope grades the masters and misses the screen",always pass ids:[screenFrame]
+el-04,figcraft,node.get / get_node,"the command takes {id, fields?, outline?} - no ids, no depth; the tool adds depth/maxBytes/offset","subtree reads use the tool, with a 3-5 field list"
+el-05,figcraft,design.assert,fails by throwing; the message carries the score and the count,"catch it; a throw is the gate, not a broken tool"
+el-06,figcraft,design.fix,can lower a stroke's paint opacity to ~8%; re-binding the token does not clear the override,"stroke:'none' then variable.bind, then read the paint back"
+el-07,figcraft,node.set {strokes},an array of colour strings only - paint objects and $var inside the array are rejected,use stroke (singular) for a $var; there is no key that writes a paint opacity
+el-08,figcraft,object.resizeToFit,can override sizingH and shrink the root width,re-measure after it and restore the brief's width
+el-09,figcraft,component.createSet,"one call makes layers into a set with Property 1=<layer name>, and leaves name Component 1, a #9747FF stroke and radius 5",name variant frames by value; clean all three artifacts in the same batch
+el-10,figcraft,component.editProperty,renames a variant property and the variants follow,rename Property 1 to the real property name in the same batch
+el-11,figcraft,variable.create / variable.update,create has no codeSyntax; update has no value,"create with values{Light,Dark} then update codeSyntax, batched"
+el-12,figcraft,document pinning,"an unpinned call acts on the front tab, which flips when another file comes forward",pass document:<id> on every call; save early

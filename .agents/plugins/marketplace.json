@@ -1,0 +1,22 @@
+{
+  "name": "mortheva",
+  "interface": {
+    "displayName": "mortheva"
+  },
+  "plugins": [
+    {
+      "name": "mortheva",
+      "version": "1.0.0",
+      "description": "Game interface and art direction, decided with numbers: HUD and menu patterns, 10-foot sizing, controller input parity, motion safety, an accessibility conformance register, and searchable game design data.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

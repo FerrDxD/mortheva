@@ -1,0 +1,24 @@
+{
+  "name": "mortheva",
+  "version": "1.0.0",
+  "description": "Game interface and art direction, decided with numbers: HUD and menu patterns, 10-foot sizing, controller input parity, motion safety, an accessibility conformance register, and searchable game design data.",
+  "author": {
+    "name": "Maulana Ferdi",
+    "url": "https://github.com/FerrDxD"
+  },
+  "homepage": "https://github.com/FerrDxD/mortheva",
+  "repository": "https://github.com/FerrDxD/mortheva",
+  "license": "Apache-2.0",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "figcraft",
+    "design-system",
+    "atomic-design",
+    "ui"
+  ],
+  "skills": "./skills",
+  "agents": [
+    "./agents/thalia.md"
+  ]
+}

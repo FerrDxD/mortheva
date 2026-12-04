@@ -1,0 +1,15 @@
+id,name,surface,ink_primary,ink_metadata,accent,danger,muted,contrast_primary,contrast_metadata,contrast_accent,contrast_danger,dark_first,note
+pal-archive,Bureaucratic Archive,#121009,#D8CBB0,#A4916D,#C7A34A,#B03A2E,#6E5F45,11.86,6.21,7.94,3.16,yes,"paper/bone/brass; horror-by-darkness, never by saturation"
+pal-cosmic,Cosmic Dread,#0A0A12,#E8E8F5,#8989A8,#7FD4E8,#E85D6E,#5E5E78,16.24,5.83,11.72,5.84,yes,cold desaturated blue; accent is the only living colour
+pal-industrial,Industrial Grit,#1A1713,#D6CBB8,#9A8E7B,#E07B39,#C8443A,#6E6250,11.14,5.55,6.01,3.69,yes,"oxide orange over soot; rust is progress, not danger"
+pal-neonnoir,Neon Noir,#0B0E14,#DCE3F0,#8B96AC,#39D4C8,#FF4D6A,#5D6779,14.98,6.49,10.51,6.00,yes,"two accents max: cyan signal, magenta alarm"
+pal-cathedral,Cathedral Stone,#16130F,#EDE3D2,#A89880,#D4A93C,#C8443A,#736654,14.57,6.58,8.41,3.83,yes,gold leaf on cold stone; light comes from one window
+pal-melancholy,Sunlit Melancholy,#F2EAD8,#2B251C,#5A4E3C,#B8763A,#9E3B2E,#7A6B55,12.67,6.77,3.08,5.62,no,"light-first; dread is in the empty chair, not the palette"
+pal-fable,Soft Fable,#101A16,#E6F2EA,#9CB5A6,#F2C14E,#E2654F,#6B8577,15.45,8.10,10.59,5.25,yes,warm lamp against deep forest; safe but never flat
+pal-brutalsignal,Brutal Signal,#0D0D0D,#F2F2F2,#9A9A9A,#FFE600,#FF3B00,#5C5C5C,17.36,6.91,15.34,5.44,yes,one acid accent; value contrast carries the hierarchy
+pal-ossuary,Ossuary,#100E0C,#D9CFC2,#8E8272,#C2703D,#B03A2E,#5C5346,12.53,5.12,5.21,3.20,yes,"bone and ochre; nothing shines, everything is old"
+pal-deepwater,Deep Water,#05121A,#D6E8F0,#7D97A6,#4FC3E8,#E8604A,#4E6673,15.04,6.18,9.30,5.60,yes,pressure blues; the accent is a light from above
+pal-signalflaw,Signal Flaw,#0A0A0A,#EAEAEA,#8C8C8C,#FF5A1F,#C8102E,#5A5A5A,16.46,5.89,6.35,3.37,yes,broadcast coding; accent only on fault and focus
+pal-verdant,Verdant Decay,#0E1210,#DCE6DC,#8FA393,#A8C256,#C4453B,#5F6F63,14.74,7.04,9.45,3.83,yes,green is alive and wrong at once; use sparingly
+pal-ember,Ember,#140D0A,#F0DCC8,#A88B72,#E8A33D,#C0392B,#6E5847,14.45,6.05,8.92,3.54,yes,firelight; the warm accent is also the warning
+pal-polybureau,Poly Bureau,#131316,#E4E4EA,#95959F,#8B7CF6,#E0526B,#63636D,14.64,6.25,5.57,4.94,yes,"institutional violet; suits filings, forms, bureaucracy"

@@ -1,0 +1,11 @@
+id,display,body,data,use,note
+ty-cinzel-elite,Cinzel,Special Elite,IBM Plex Mono,bureaucratic horror,carved Roman institution + typewriter archivist + data voice
+ty-spacefraun,Space Grotesk,Fraunces,JetBrains Mono,literary sci-fi,geometric sans display + warm serif body; one display family only
+ty-bebas,Bebas Neue,Source Sans 3,Chivo Mono,sports/arcade,condensed caps display; body must be a plain readable sans
+ty-pixel,Press Start 2P,VT323,IBM Plex Mono,retro/pixel,display only at 12-16px; never body copy at long measure
+ty-anton,Anton,Inter,JetBrains Mono,loud editorial,single ultra-condensed display; body stays neutral
+ty-spectral,Spectral,Spectral,IBM Plex Mono,narrative UI,"one family, two roles; weight and tracking do the separation"
+ty-oswald,Oswald,Nunito Sans,Roboto Mono,console HUD,narrow caps for HUD labels; rounded sans for readability
+ty-martian,Martian Mono,Martian Mono,Martian Mono,technical horror,"monolinear; differentiate by size and case, never by another family"
+ty-garamondish,EB Garamond,Lato,IBM Plex Mono,period piece,old-style serif display; modern sans body for screen legibility
+ty-unica,Unica One,Karla,Space Mono,arcade cabinet,display caps for scores/labels; compact sans for everything else

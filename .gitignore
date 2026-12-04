@@ -1,0 +1,22 @@
+﻿# build/test artefacts
+node_modules/
+.smoke/
+.smoke2/
+*.bak
+*.log
+
+# editor + OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# npx skills installing into this repo
+.agents/skills/
+.smoke*
+

@@ -1,0 +1,172 @@
+---
+name: mortheva
+description: >-
+  Use when designing, reviewing, or building the interface and visual direction of a game
+  - HUD, menus, document/narrative screens, case boards, art direction, colour and typography
+  systems, game accessibility conformance, and FigCraft mocks of game UI. Also use when a game
+  UI reads like a website (glass panels, hero metrics, landing-page layouts), when a team needs a
+  design bible and a mock they can argue with, or when an accessibility plan must survive a
+  console/platform certification review.
+license: Apache-2.0
+compatibility: Requires Python 3.x for scripts/search.py and scripts/build_data.py, and the FigCraft desktop app with its MCP server (127.0.0.1:7979 by default) for builds.
+metadata:
+  author: Maulana Ferdi
+  version: "1.0.0"
+---
+
+# Mortheva
+
+Game interface and art-direction design system, built from two disciplines that were proven on the web and re-grounded for games: **craft floor** (verify by looking, refuse the category's defaults, the brief wins) and **searchable design intelligence** (one query contract, computed numbers, a conformance register with owners).
+
+**Core principle: the player is inside the work, not visiting a page.** Every surface is an object in the fiction, and every number is measured — contrast computed, timings in milliseconds, sizes as a fraction of screen height.
+
+## The five hard rules
+
+These are the contract. They are not style preferences.
+
+1. **The interface is diegetic.** A menu is a dossier cover, a HUD is a desk kit, a case board is a cork board. If a surface could be a webpage, the art direction is not finished.
+2. **Sizes are a fraction of screen height at the reference resolution, and console is the stricter floor.** Body ≥ 2.41% (26 px @ 1080p), interactive target ≥ 3%, with the px equivalent written beside it. The PC floors are lower (18 px / 36 px) and under-specify a pad. "12px" with no reference is a rejection waiting to happen.
+3. **Input parity is law.** Every affordance names its PC key *and* its pad button. Controller focus is a first-class object with a ring, a dwell time and a scroll rule.
+4. **The accessibility plan is a register, not a paragraph.** Requirement, standard, applies, how, evidence, owner, status — no blank cells, no `OPEN` without an owner.
+5. **Verify by looking, then by number, then by the register.** A screenshot, a bounds read, an audit by id, and the conformance rows. Adjectives are not evidence.
+
+## How to design
+
+- **The brief wins.** Honour pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with an anti-pattern. Redirecting a clear brief toward your taste is failure.
+- **Split the art note from the readability floor.** The world is free to be dim; the reading surface is not. Measure the reading surface only.
+- **One material per surface.** Paper, desk, void, or a world object — never two on one plate.
+- **Never cite a guideline ID you did not verify this session.** Name the standard and its scope, verify the number against the live document, and leave the cell blank when you cannot reach it.
+- **Every invented fact has an owner.** Write the assumption register before the art direction, not after.
+
+## Search — the numbers come from data, not from you
+
+Run from the skill directory; keep your shell in the project by using the quoted absolute path.
+
+```bash
+python scripts/search.py "<2-5 terms>" --domain <art|palette|type|hud|rule|conformance|engine>
+python scripts/search.py "<genre> <mood> <keywords>" --design-system -p "<Project>"
+```
+
+Contract — the same discipline that keeps a design honest:
+
+- One dominant intent, 2–5 meaningful terms. Pick the **smallest** mode that fits.
+- **A 0-result is never dressed as data.** The script exits non-zero and prints no rows. Retry once narrower or with an explicit domain; if it still fails, say it and label any general guidance as a fallback.
+- **Contrast in `palettes.csv` is computed, not asserted.** `scripts/build_data.py` fails the build if any palette breaks its floor (primary/metadata ≥ 4.5:1, accent/danger ≥ 3:1). Never hand-edit a ratio in the CSV.
+- Dials tune `--design-system`: `--variance 1-10` (art variance), `--motion 1-10` (juice), `--density 1-10` (HUD density).
+
+## Workflow — and who owns each step
+
+The skill spans two agents. **Thalia owns the direction (steps 0–4); Ophelia owns the build (steps 5–6).** That split is what keeps the numbers alive: a direction decided in prose and rebuilt from memory loses them.
+
+0. **Assumption register** *(Thalia)*. Resolution, safe area, target consoles, locale, save model, horror-tolerance axes. Nothing is silently defaulted.
+1. **Art direction** *(Thalia)*. `--design-system` with the genre and mood; take the world rule, surface rule, motion rule and the anti-pattern list verbatim.
+2. **Surfaces** *(Thalia)*. For each surface in the brief, `--domain hud` for its pattern rows, then write the nine lines from `references/modes.md`.
+3. **Craft floor** *(Thalia)*. Read `references/craft-floor.md` before signing the direction; `references/conformance.md` for the register contract.
+4. **Conformance register** *(Thalia)*. `--domain conformance`, then fill the row cells. This is the direction's evidence.
+5. **Mock** *(Ophelia)*. FigCraft, one document, `document:` pinned, saved. Engine laws and command shapes: `references/engine-laws.md`, `references/commands.md`.
+6. **Gate** *(Ophelia, with Thalia looking)*. The FigCraft gate plus the register review. Thalia may read the screenshot and the audit and issue a DIRECTION-2; the parent dispatches each hop — Thalia and Ophelia do not call each other.
+
+**The direction beats the builder's defaults.** A line in a Thalia direction block overrides a `hyperboreas` default on the same axis (type budget, grid, base sizes, contrast floors, font families, materials, radii). Ophelia's structural rules — one auto-layout root, explicit fills, component sets, the call discipline, the gate — are *how* to build, not *what*, and they hold.
+
+## The direction block
+
+Thalia's deliverable. Numbered, imperative, every line carrying its number. Ophelia executes it without re-deciding anything.
+
+```text
+GAME: <name> — <genre> — <surfaces> — PC + console?
+ART: <row id> — world rule / surfaces / motion (the three strings, verbatim)
+PALETTE: <row id> — surface <hex> · ink <hex> <ratio>:1 · metadata <hex> <ratio>:1 ·
+         accent <hex> <ratio>:1 · danger <hex> <ratio>:1 · muted <hex>
+         derived plates (each with its OWN computed ratio, never inherited from the
+         palette row — see data/derived-plates.csv): <name> <hex> — <separation ratio>
+         → <boundary mechanism>
+TYPE: <pairing id> — display <family> / body <family> / data <family>
+      legibility pack: <built | not built> (XAG 101 requires a sans-serif option)
+      floors: body ≥ <%> (<px>@<res>) · metadata ≥ <%> (<px>) · large ≥ <%> (<px>) · target ≥ <%> (<px>)
+SURFACES:
+  1 <name> — <primary mode; crossing if any> — material system / sizing basis /
+    safe-area box / input map / feedback timing / scale steps / accessibility path /
+    authored moment / invented fact
+  2 …
+INPUT: <PC keys and pad buttons per affordance; focus ring <%> (<px>), dwell <ms>,
+       scroll-into-view rule>
+TIMING: acknowledge ≤ <ms> in <channels>; authored reveal <ms> <easing>;
+        reduced-motion profile ≤ <ms> crossfade or instant
+SCALE: <steps>; fixed chrome converts <rail→drawer, dock→sheet>; safe-area <93/90/5>
+ASSUMPTIONS: <A-nn — owner — resolution condition> (none = "none")
+REGISTER: <n> rows · done <n> · design-level <n> · PARTIAL <n> · OPEN <n> · unverified IDs <n>
+REJECTION RISKS (in order, each a locked spec or a gap with an owner):
+  1 <risk> — <locked spec | gap + owner>
+  2 …
+```
+
+A line without its number is a mood. Ophelia reports an unexecutable line as `PARTIAL` with the quoted words — never a silent substitution, and never a taste standing in for the director's decision.
+
+## Definition of done
+
+- [ ] Assumption register written, every invented fact with an owner.
+- [ ] Art direction row cited by id, with its world/surface/motion rules in the bible.
+- [ ] Every brief surface has the nine mode lines; no surface could be a webpage.
+- [ ] The direction block is numbered and every line carries its number.
+- [ ] Contrast ledger measured per surface, all floors met, from the data or from a computed pair.
+- [ ] Type floor as % of screen height and px, at the reference resolution, in the spec — and it is the **console** floor for a console-first title (body ≥ 2.41%, large ≥ 4.81%).
+- [ ] Input map shows PC **and** pad on every affordance; focus spec has numbers.
+- [ ] Timing table in ms; feedback answers in three channels within 100 ms.
+- [ ] Motion safety locked: ramp ≥ 400 ms, ≤ 3 Hz, reduced-motion profile, toggles with safe defaults.
+- [ ] Scale steps 100/125/150/200% with the conversion rule for fixed chrome.
+- [ ] Non-visual path designed for every spatial puzzle, as a component spec.
+- [ ] No baked readable text; expansion budget +40% measured on a mock frame.
+- [ ] Conformance register: no blank cells, no `OPEN` without owner + resolution condition.
+- [ ] Every cited standard verified this session, or the ID cell left blank and marked.
+- [ ] FigCraft gate passed: screenshot seen, bounds numbers, audit score by id, assert result (a throw with the refusal rationale for each rule driving the score), dark mode — and for a dark-first title the second mode is High Contrast, audited, because the base mode cannot surface 1:1-on-white pairs.
+- [ ] *(Ophelia)* Override line reported: which `hyperboreas` defaults the direction overrode, and to what values.
+- [ ] *(Ophelia)* Every unexecutable direction line is `PARTIAL` with the quoted words — never a silent substitution.
+- [ ] The mock saved and exported; an engine-law violation is reported, not absorbed.
+
+## Red flags
+
+Stop and fix if you catch yourself doing any of these:
+
+- A glass panel over paper, or a productivity HUD clone.
+- A menu that could be a webpage.
+- "12px" with no reference resolution, or "44px touch target" on a 10-foot screen.
+- An affordance with a pad hint but no key, or a key but no hint.
+- A contrast claim with no number, or a number the data does not support.
+- A spatial puzzle flagged PARTIAL with an owner and no component spec.
+- Flashing described in prose instead of a locked spec with a frame-diff gate.
+- Fixed chrome that only fits at 100%.
+- A guideline number quoted from memory.
+- An assumption absorbed into the design instead of the register.
+- One easing for every transition, or a spring where ease-out was the rule.
+- A screenshot you did not look at before claiming the mock is done.
+- A guideline number quoted from memory — the ID must be verified this session or the cell stays blank and marked.
+- A "feel" number doing the work of both the 100 ms acknowledge and the 400 ms reveal. They are two timings.
+
+## Report template
+
+```text
+GAME: <name> — <genre> — <surfaces>
+ART: <row id from art-directions.csv> — world rule / surfaces / motion
+PALETTE: <row id> — surface <hex> · ink <hex> <ratio>:1 · metadata <ratio>:1 · accent <ratio>:1
+TYPE: <pairing id> — display <family> / body <family> / data <family> · legibility pack <built|not built>
+ASSUMPTIONS: <id — owner> (none = "none")
+CONFORMANCE: <n> rows · done <n> · design-level <n> · PARTIAL <n> · OPEN <n> · unverified IDs <n>
+TOP REJECTION RISKS: <the 4, in order, each with its locked spec or its gap>
+MOCK: <file> · root <id> <w>×<h> · sections <n> · audit <score> <h>/<m>/<l> · assert <ok|throw>
+COST: <figcraft calls> calls · <kb> KB read · <n> catalogue reads · <n> engine-law violations encountered
+```
+
+If you cannot fill a line, the work is not finished.
+
+## References
+
+- `references/modes.md` — the four surfaces and the nine lines every surface declares.
+- `references/craft-floor.md` — the quality floor, the checks on the built result, and the defaults to refuse.
+- `references/conformance.md` — the register contract, the standards honesty rule, the four review killers, the type floor table, the tolerance register.
+- `references/engine-laws.md` — verified FigCraft laws (component properties, reads, design review, creation traps) and the mock gate.
+- `references/commands.md` — every command shape this skill uses, the tool-vs-command split (`node.get` vs `get_node`), and the keys that are not fields. Read it instead of calling `list_commands`.
+- `data/` — art directions, palettes (contrast computed), type pairings, HUD patterns, game UX rules by priority, the conformance register. `scripts/search.py` searches it; `scripts/build_data.py` builds it and fails on a contrast-floor breach; `scripts/tests/test_search.py` guards the contract.
+
+## Origin
+
+Built from the two disciplines that produced this merge, both written for the web and re-grounded for games: the **craft floor and mode discipline** of an interface-design skill (verify by looking, refuse the category's defaults, the brief wins over taste) and the **query contract, computed numbers and conformance register** of a UI/UX design-intelligence skill (one dominant intent, never present a 0-result as data, contrast computed rather than asserted). What neither carried — 10-foot sizing, controller focus as an object, motion-safety as a locked spec, the conformance register with owners — is what Mortheva adds.

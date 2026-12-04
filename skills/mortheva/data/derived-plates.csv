@@ -1,0 +1,6 @@
+art_ref,name,hex_night,hex_highcontrast,role,note,mode2_note
+art-bureaucracy,cork,#3A2C1E,#8C8272,board field,"card separation 1.38:1 -> brass hairline 5.62:1, never a fill difference",cork in High Contrast: lighter so the 1.38:1 separation becomes a real value difference
+art-bureaucracy,card stock,#171208,#FFFFFF,clue cards,ink #D8CBB0 = 11.62:1; metadata 6.08:1,"a measured failure: the HC card plate is white, so a card-bound stroke of #FFFFFF on it is 1.00:1 and the focus ring vanishes in the mode built to protect it - set the HC boundary/focus token to >=3:1 on #FFFFFF"
+art-cosmic,platen,#10101A,#FFFFFF,observatory log page,"measure ink and accent against the derived plate, not the palette surface",measure the mode-2 pairs before naming them
+art-industrial,locker steel,#22201B,#FFFFFF,menu door,oxide accent reads lighter on steel than on soot,measure the mode-2 pairs before naming them
+art-neonnoir,case file,#111621,#FFFFFF,terminal case file,the two accents must be measured on the file plate separately,measure the mode-2 pairs before naming them

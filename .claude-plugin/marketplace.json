@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "mortheva",
+  "description": "Game interface and art direction, decided with numbers: HUD and menu patterns, 10-foot sizing, controller input parity, motion safety, an accessibility conformance register, and searchable game design data.",
+  "owner": {
+    "name": "Maulana Ferdi",
+    "url": "https://github.com/FerrDxD"
+  },
+  "plugins": [
+    {
+      "name": "mortheva",
+      "version": "1.0.0",
+      "source": {
+        "source": "github",
+        "repo": "FerrDxD/mortheva"
+      },
+      "description": "Game interface and art direction, decided with numbers: HUD and menu patterns, 10-foot sizing, controller input parity, motion safety, an accessibility conformance register, and searchable game design data.",
+      "homepage": "https://github.com/FerrDxD/mortheva",
+      "license": "Apache-2.0",
+      "keywords": [
+        "skills",
+        "agent-skills",
+        "figcraft",
+        "design-system",
+        "atomic-design",
+        "ui"
+      ]
+    }
+  ]
+}
