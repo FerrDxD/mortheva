@@ -16,6 +16,10 @@ Two ideas hold it together:
   fraction of screen height at the reference resolution, because "12px" with no
   reference is a rejection waiting to happen.
 
+<p align="center">
+  <img src="assets/mortheva-banner.jpg" alt="Mortheva - Game Design System" width="100%">
+</p>
+
 | File | Goes to | What it is |
 |---|---|---|
 | `skills/mortheva/SKILL.md` | `<config>/skills/mortheva/SKILL.md` | The skill: hard rules, workflow, gate, DoD |
