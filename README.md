@@ -117,6 +117,9 @@ python scripts/search.py "<genre> <mood> <keywords>" --design-system -p "<Projec
 - **Hierarchy review** — primary/secondary/tertiary focal targets, their visual
   mechanisms and accent scopes; screenshot checked against the intended order at
   both reference and thumbnail/10-foot views.
+- **Route choice** — open briefs compare three distinct directions against shared
+  criteria declared up front, including trade-offs and reversal conditions; pinned
+  aesthetics are explained without forced alternatives or arbitrary scores.
 - **Modes** — the four game surfaces (Menu/Persuade, HUD/Operate, Narrative/Read,
   World/Experience) and the nine lines every surface must declare.
 - **Craft floor** — checks on the built result (contrast, type floor, 10-foot

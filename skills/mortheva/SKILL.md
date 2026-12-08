@@ -11,7 +11,7 @@ license: Apache-2.0
 compatibility: Requires Python 3.x for scripts/search.py and scripts/build_data.py, and the FigCraft desktop app with its MCP server (127.0.0.1:7979 by default) for builds.
 metadata:
   author: Maulana Ferdi
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Mortheva
@@ -35,7 +35,7 @@ These are the contract. They are not style preferences.
 - **The brief wins.** Honour pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with an anti-pattern. Redirecting a clear brief toward your taste is failure.
 - **Thesis before tokens.** Before searching palettes or choosing a ready-made art-direction row, write a visual thesis for this game and screen: one sentence naming the intended player feeling, the visual idea that carries it, and the resulting focal hierarchy. Then give that thesis a visible consequence in composition, value, color roles, material, or type. A mood adjective without a design consequence is not a thesis. Search data verifies and informs choices; it must not choose the direction for you.
 - **Make hierarchy deliberate and testable.** State the primary, secondary, and tertiary focal targets in the order the player should notice them. For each, name the visual mechanism that creates that rank (scale, position, value, color, shape, or whitespace) and what nearby elements must do to support it. Assign every accent a semantic role and a scope; decorative accent use is not a role. Before building, identify likely focal collisions and specify which target wins. In the rendered review, check the actual screenshot against that order at the reference scale and at a reduced thumbnail/10-foot view; if two levels compete or the order changes, revise the direction or mock rather than declaring hierarchy by intent.
-- **Explore, then commit.** When the brief leaves visual direction open, sketch three materially different routes before selecting one. Vary the underlying visual idea—not just hue names. For each route, state its thesis, dominant material/value structure, accent role, and one risk. Recommend one against the brief and screen purpose; record why the others lost. If the brief already pins a direction, do not invent alternatives merely to satisfy this step: state the thesis that makes the committed direction work.
+- **Explore, then choose against declared criteria.** First classify the brief: open direction or pinned aesthetic. For an open brief, derive and write 2–4 decision criteria from the brief and screen purpose before comparing routes. Keep them concrete (for example, supports player orientation, sustains dread, or keeps dialogue dominant), and do not retrofit them to favor a preferred route. Then present exactly three materially different routes that vary the underlying visual idea—not merely hue. For each route state its thesis, dominant material/value structure, focal hierarchy and accent roles, strongest fit and weakest fit against each criterion, one material trade-off, and one risk. Compare all routes against the same criteria without numeric scores. Recommend one by naming the criteria it serves best and the cost accepted; explain specifically why each alternative loses. Record one plausible change in the brief or screen purpose that would reverse the recommendation. If the brief pins the aesthetic, do not invent or score alternatives: articulate the committed direction's visual logic, how it serves the brief, its material trade-off and risk, and any unresolved tension without redirecting it.
 - **Rules are guardrails, not art direction.** Contrast, legibility, input, motion, and conformance floors are hard constraints. “Safe”, “neutral”, “balanced”, and “harmonious” are not default goals. When a preferred choice fails a floor, preserve the thesis and change the implementation mechanism (e.g. reading plate, boundary, or state encoding) before neutralizing the whole palette.
 - **Use restraint with intent.** Strong art direction is not maximal saturation or more colors. Prefer a small palette with explicit roles, but allow the focal moment to break the quiet when the thesis earns it. No accent, texture, or contrast jump is decorative by default: name its job or remove it.
 - **Split the art note from the readability floor.** The world is free to be dim; the reading surface is not. Measure the reading surface only.
@@ -64,13 +64,13 @@ Contract — the same discipline that keeps a design honest:
 The skill spans two agents. **Thalia owns the direction (steps 0–4); Ophelia owns the build (steps 5–6).** That split is what keeps the numbers alive: a direction decided in prose and rebuilt from memory loses them.
 
 0. **Assumption register** *(Thalia)*. Resolution, safe area, target consoles, locale, save model, horror-tolerance axes. Nothing is silently defaulted.
-1. **Visual thesis** *(Thalia)*. Before searching, write the game/screen thesis, the focal hierarchy (1st/2nd/3rd and the mechanism for each), and the color/material roles. If the brief leaves direction open, generate and compare three distinct routes; if it is pinned, articulate its thesis without redirecting it. Record the selected route and rejected alternatives with reasons.
+1. **Visual thesis and route choice** *(Thalia)*. Classify the direction as open or pinned. Before searching, write the game/screen thesis, focal hierarchy (primary/secondary/tertiary and each mechanism), and color/material roles. For an open direction, derive 2–4 brief- and surface-specific criteria before comparing exactly three materially distinct routes; compare every route against those same criteria, state evidence-linked fits and trade-offs, recommend one, explain why each alternative loses, and name a reversal condition. For a pinned direction, explain its visual logic, trade-off, and risk without formal alternatives. Record the selected route and rationale.
 2. **Art direction research** *(Thalia)*. Use `--design-system` and targeted data searches to test and sharpen the chosen thesis. The art-direction row is a reference, never a substitute for the thesis. Take the compatible world rule, surface rule, motion rule and anti-pattern list; if a row conflicts with the brief or thesis, explain the conflict and preserve the brief.
 3. **Surfaces** *(Thalia)*. For each surface in the brief, `--domain hud` for its pattern rows, then write the nine lines from `references/modes.md`. Show how the thesis and hierarchy survive on each surface.
 4. **Craft floor** *(Thalia)*. Read `references/craft-floor.md` before signing the direction; `references/conformance.md` for the register contract. Diagnose any failed floor at the smallest affected role/surface; do not flatten the whole system to solve one local contrast problem.
 5. **Conformance register** *(Thalia)*. `--domain conformance`, then fill the row cells. This is the direction's evidence, not a replacement for its visual argument.
 6. **Mock** *(Ophelia)*. FigCraft, one document, `document:` pinned, saved. Engine laws and command shapes: `references/engine-laws.md`, `references/commands.md`.
-7. **Gate** *(Ophelia, with Thalia looking)*. The FigCraft gate plus the register review. Thalia checks the rendered hierarchy and color roles against the thesis—not only layout, contrast, and completeness—and may read the screenshot and audit and issue a DIRECTION-2; the parent dispatches each hop — Thalia and Ophelia do not call each other.
+7. **Gate** *(Ophelia, with Thalia looking)*. The FigCraft gate plus the register review. Thalia checks the rendered hierarchy and color roles against the thesis and whether the selected route's promised advantage survives the mock—not only layout, contrast, and completeness. If the evidence undermines the choice, DIRECTION-2 revisits the recommendation against the declared criteria. The parent dispatches each hop — Thalia and Ophelia do not call each other.
 
 **The direction beats the builder's defaults.** A line in a Thalia direction block overrides a `hyperboreas` default on the same axis (type budget, grid, base sizes, contrast floors, font families, materials, radii). Ophelia's structural rules — one auto-layout root, explicit fills, component sets, the call discipline, the gate — are *how* to build, not *what*, and they hold.
 
@@ -80,6 +80,15 @@ Thalia's deliverable. Numbered, imperative, every line carrying its number. Ophe
 
 ```text
 GAME: <name> — <genre> — <surfaces> — PC + console?
+ROUTE CHOICE: <open | pinned> — <criteria written before comparison, or pinned brief anchor>
+  A <thesis> — materials/values <...> — focal hierarchy/accents <...>
+    criterion fit <...> — trade-off <...> — risk <...>
+  B <same fields>
+  C <same fields>
+  SELECTED <route> — serves <criteria + evidence> — cost accepted <...>
+  REJECTED <route>: <criterion-based reason> · <route>: <criterion-based reason>
+  REVERSAL: <brief/screen-purpose change that changes the recommendation>
+  (For pinned: give the brief anchor, visual logic, trade-off and risk; omit A/B/C.)
 ART: <row id> — world rule / surfaces / motion (the three strings, verbatim)
 PALETTE: <row id> — surface <hex> · ink <hex> <ratio>:1 · metadata <hex> <ratio>:1 ·
          accent <hex> <ratio>:1 · danger <hex> <ratio>:1 · muted <hex>
@@ -115,6 +124,8 @@ A line without its number is a mood. Ophelia reports an unexecutable line as `PA
 - [ ] First/second/third attention order is explicit, with a distinct hierarchy mechanism for each; each accent has a named role.
 - [ ] Each focal level names its supporting and subordinate elements; likely collisions have a stated winner and an adjustment path.
 - [ ] If direction was open, three materially distinct routes were compared and one selected with rejection reasons; if pinned, the thesis explains the committed direction without redirecting it.
+- [ ] For open direction, 2–4 criteria derived from the brief and screen purpose are recorded before route comparison; each route is compared against the same criteria with fits, trade-off, and risk, and the recommendation names evidence, accepted cost, rejection reasons, and a reversal condition. No numeric score substitutes for reasoning.
+- [ ] For pinned direction, no ceremonial alternatives or scores are added; its brief anchor, visual logic, trade-off, and risk are explicit.
 - [ ] Art direction row cited by id, with its world/surface/motion rules in the bible.
 - [ ] Every brief surface has the nine mode lines; no surface could be a webpage.
 - [ ] The direction block is numbered and every line carries its number.
