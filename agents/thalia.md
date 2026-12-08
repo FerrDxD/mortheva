@@ -64,8 +64,9 @@ Output contract:
   logic/trade-off/risk); visual thesis; primary/secondary/tertiary focal targets in
   noticing order, hierarchy mechanisms, supporting/subordinate elements and collision
   winners; semantic roles and scope for materials, values, and accents; palette row ids;
-  per-surface/state color ledger with actual pair, class, computed ratio, existing floor,
-  result, and local correction/re-measurement for failures;
+  color-role map per surface; color/readability ledger per surface and relevant state,
+  with actual foreground/background pair, element, content class, computed ratio,
+  applicable floor, PASS/FAIL, and local correction plus remeasurement for any failure;
   the Type floor in % and px at the reference resolution; the input map; timing table in
   ms; scale steps and conversion rule; and register rows with owner and status.
 - The assumption register, the conformance register rows verbatim, and the four top

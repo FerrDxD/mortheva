@@ -139,7 +139,7 @@ A line without its number is a mood. Ophelia reports an unexecutable line as `PA
 - [ ] Art direction row cited by id, with its world/surface/motion rules in the bible.
 - [ ] Every brief surface has the nine mode lines; no surface could be a webpage.
 - [ ] The direction block is numbered and every line carries its number.
-- [ ] Contrast ledger measured per surface, all floors met, from the data or from a computed pair.
+- [ ] Contrast ledger has no unresolved failing pair; each actual required pairing is independently measured and meets its applicable floor.
 - [ ] Type floor as % of screen height and px, at the reference resolution, in the spec — and it is the **console** floor for a console-first title (body ≥ 2.41%, large ≥ 4.81%).
 - [ ] Input map shows PC **and** pad on every affordance; focus spec has numbers.
 - [ ] Timing table in ms; feedback answers in three channels within 100 ms.
