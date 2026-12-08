@@ -1,6 +1,6 @@
 {
   "name": "mortheva",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Game interface and art direction, decided with numbers: HUD and menu patterns, 10-foot sizing, controller input parity, motion safety, an accessibility conformance register, and searchable game design data.",
   "author": {
     "name": "Maulana Ferdi",

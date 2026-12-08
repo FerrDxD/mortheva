@@ -11,7 +11,7 @@ license: Apache-2.0
 compatibility: Requires Python 3.x for scripts/search.py and scripts/build_data.py, and the FigCraft desktop app with its MCP server (127.0.0.1:7979 by default) for builds.
 metadata:
   author: Maulana Ferdi
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Mortheva
@@ -38,7 +38,9 @@ These are the contract. They are not style preferences.
 - **Explore, then choose against declared criteria.** First classify the brief: open direction or pinned aesthetic. For an open brief, derive and write 2–4 decision criteria from the brief and screen purpose before comparing routes. Keep them concrete (for example, supports player orientation, sustains dread, or keeps dialogue dominant), and do not retrofit them to favor a preferred route. Then present exactly three materially different routes that vary the underlying visual idea—not merely hue. For each route state its thesis, dominant material/value structure, focal hierarchy and accent roles, strongest fit and weakest fit against each criterion, one material trade-off, and one risk. Compare all routes against the same criteria without numeric scores. Recommend one by naming the criteria it serves best and the cost accepted; explain specifically why each alternative loses. Record one plausible change in the brief or screen purpose that would reverse the recommendation. If the brief pins the aesthetic, do not invent or score alternatives: articulate the committed direction's visual logic, how it serves the brief, its material trade-off and risk, and any unresolved tension without redirecting it.
 - **Rules are guardrails, not art direction.** Contrast, legibility, input, motion, and conformance floors are hard constraints. “Safe”, “neutral”, “balanced”, and “harmonious” are not default goals. When a preferred choice fails a floor, preserve the thesis and change the implementation mechanism (e.g. reading plate, boundary, or state encoding) before neutralizing the whole palette.
 - **Use restraint with intent.** Strong art direction is not maximal saturation or more colors. Prefer a small palette with explicit roles, but allow the focal moment to break the quiet when the thesis earns it. No accent, texture, or contrast jump is decorative by default: name its job or remove it.
-- **Split the art note from the readability floor.** The world is free to be dim; the reading surface is not. Measure the reading surface only.
+- **Give every color a role and scope.** For each surface, name the semantic job of every used color (including accent, danger/warning, muted, focus, and disabled roles where present), which elements/states use it, and which competing roles it must not impersonate. Color alone must not carry a required state distinction when the brief or conformance contract requires another signal.
+- **Ledger contrast per surface and state.** For every required foreground/background pairing, record the actual reading surface or plate, element and state, content class (primary, metadata, large, or non-text/boundary), computed ratio, applicable floor, and pass/fail. Measure derived plates and materially different states independently; never inherit a ratio from a palette row. A palette-level ratio does not prove every surface pairing.
+- **Split the art note from the readability floor.** The world is free to be dim; the reading surface is not. Measure the actual reading surface only. If a pair fails, change the smallest affected role, plate, boundary, or state encoding; record the correction and remeasure. A failed pair is not resolved by omitting it, averaging it with other pairs, or flattening the whole palette.
 - **One material per surface.** Paper, desk, void, or a world object — never two on one plate.
 - **Never cite a guideline ID you did not verify this session.** Name the standard and its scope, verify the number against the live document, and leave the cell blank when you cannot reach it.
 - **Every invented fact has an owner.** Write the assumption register before the art direction, not after.
@@ -57,6 +59,7 @@ Contract — the same discipline that keeps a design honest:
 - One dominant intent, 2–5 meaningful terms. Pick the **smallest** mode that fits.
 - **A 0-result is never dressed as data.** The script exits non-zero and prints no rows. Retry once narrower or with an explicit domain; if it still fails, say it and label any general guidance as a fallback.
 - **Contrast in `palettes.csv` is computed, not asserted.** `scripts/build_data.py` fails the build if any palette breaks its floor (primary/metadata ≥ 4.5:1, accent/danger ≥ 3:1). Never hand-edit a ratio in the CSV.
+- Palette-row contrast validates only that row's listed colors; it does not certify derived plates, surface-specific pairings, alternate states, or non-text boundaries. Compute and record those actual pairs independently.
 - Dials tune `--design-system`: `--variance 1-10` (art variance), `--motion 1-10` (juice), `--density 1-10` (HUD density).
 
 ## Workflow — and who owns each step
@@ -90,11 +93,14 @@ ROUTE CHOICE: <open | pinned> — <criteria written before comparison, or pinned
   REVERSAL: <brief/screen-purpose change that changes the recommendation>
   (For pinned: give the brief anchor, visual logic, trade-off and risk; omit A/B/C.)
 ART: <row id> — world rule / surfaces / motion (the three strings, verbatim)
-PALETTE: <row id> — surface <hex> · ink <hex> <ratio>:1 · metadata <hex> <ratio>:1 ·
-         accent <hex> <ratio>:1 · danger <hex> <ratio>:1 · muted <hex>
-         derived plates (each with its OWN computed ratio, never inherited from the
-         palette row — see data/derived-plates.csv): <name> <hex> — <separation ratio>
-         → <boundary mechanism>
+PALETTE: <row id> — semantic roles <role: hex — scope/elements/states>; row ratios are
+         evidence for listed palette pairs only, not every surface/state pairing.
+COLOR LEDGER (repeat per surface and relevant state; actual pairs only):
+  <surface/state> — role <...> — element <...> — class <primary|metadata|large|non-text>
+    foreground <name/hex> over <actual plate/background name/hex> — measured <ratio>:1
+    floor <ratio>:1 — <PASS|FAIL> — if FAIL: local correction <...> → remeasure <...>
+  derived plates and boundaries: independently measure each actual foreground/background
+    pair against its applicable floor; never inherit a ratio from the palette row.
 TYPE: <pairing id> — display <family> / body <family> / data <family>
       legibility pack: <built | not built> (XAG 101 requires a sans-serif option)
       floors: body ≥ <%> (<px>@<res>) · metadata ≥ <%> (<px>) · large ≥ <%> (<px>) · target ≥ <%> (<px>)
@@ -126,6 +132,10 @@ A line without its number is a mood. Ophelia reports an unexecutable line as `PA
 - [ ] If direction was open, three materially distinct routes were compared and one selected with rejection reasons; if pinned, the thesis explains the committed direction without redirecting it.
 - [ ] For open direction, 2–4 criteria derived from the brief and screen purpose are recorded before route comparison; each route is compared against the same criteria with fits, trade-off, and risk, and the recommendation names evidence, accepted cost, rejection reasons, and a reversal condition. No numeric score substitutes for reasoning.
 - [ ] For pinned direction, no ceremonial alternatives or scores are added; its brief anchor, visual logic, trade-off, and risk are explicit.
+- [ ] Every used color has a semantic role and element/state scope per surface; focus, disabled, warning/danger, and muted roles remain distinguishable where applicable, and color is not the sole required state signal.
+- [ ] The per-surface/state color ledger covers required foreground/background pairs on actual reading surfaces, with class, computed ratio, applicable floor, and explicit pass/fail; derived plates and non-text boundaries are measured independently.
+- [ ] Failed ledger pairs have local corrections and are remeasured; none are omitted, averaged away, or used to neutralize the entire palette.
+- [ ] Rendered review confirms color-role use and required-text legibility on the actual surface; world darkness does not excuse dim text.
 - [ ] Art direction row cited by id, with its world/surface/motion rules in the bible.
 - [ ] Every brief surface has the nine mode lines; no surface could be a webpage.
 - [ ] The direction block is numbered and every line carries its number.
