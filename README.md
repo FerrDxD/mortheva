@@ -114,6 +114,9 @@ python scripts/search.py "<genre> <mood> <keywords>" --design-system -p "<Projec
 - **Visual thesis** — player feeling, authored visual idea, focal hierarchy, and
   semantic color/material roles before palette search. Open briefs compare three
   genuinely different routes; pinned briefs are articulated without redirection.
+- **Hierarchy review** — primary/secondary/tertiary focal targets, their visual
+  mechanisms and accent scopes; screenshot checked against the intended order at
+  both reference and thumbnail/10-foot views.
 - **Modes** — the four game surfaces (Menu/Persuade, HUD/Operate, Narrative/Read,
   World/Experience) and the nine lines every surface must declare.
 - **Craft floor** — checks on the built result (contrast, type floor, 10-foot

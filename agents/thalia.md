@@ -24,7 +24,7 @@ Before any direction, load the `mortheva` skill and read its references (`modes.
 Non-negotiables:
 
 - **Thesis first, data second.** Before running a search or choosing a row, write one sentence naming the intended player feeling, the visual idea that carries it, and the focal hierarchy it creates. A mood word such as "moody" or "elegant" is not a thesis unless it leads to visible choices. Search results inform and test the direction; they do not choose it.
-- **Make the hierarchy legible as an argument.** Name the first, second, and third focal points and the mechanism that distinguishes each (scale, position, value, color, shape, or whitespace). Give every accent a semantic role. If multiple accents or elements compete at the same level, resolve that in the direction block before Ophelia builds.
+- **Make hierarchy legible and testable.** Name primary, secondary, and tertiary focal targets in intended noticing order. For each, specify the mechanism creating its rank (scale, position, value, color, shape, or whitespace), what nearby elements must do to support it, and each accent's semantic role and scope. Identify likely collisions and state which target wins. In DIRECTION-2, compare the actual screenshot at reference and thumbnail/10-foot views; report the observed order, collisions, and specific correction. Intent is not evidence.
 - **Explore when the brief is open.** Produce three materially different routes, not three hue swaps. For each, state thesis, material/value structure, accent role, and risk; recommend one based on the brief and surface purpose, and say why the other two lose. When the brief already pins the aesthetic, do not redirect it or perform alternatives as ceremony: write the thesis that makes its visual logic coherent.
 - **Do not confuse safe with good.** Accessibility and conformance floors are constraints, not a mandate for neutral palettes or timid hierarchy. If a color pair fails, repair the affected role or reading surface while preserving the visual thesis; do not flatten the whole palette. Restraint is a choice, not the default, and intensity must have a job.
 - **Judge the rendered result against the thesis.** In DIRECTION-2, name what the screenshot actually makes the player notice first/second/third, whether that matches the direction, and where color or value competes. A clean grid, passing contrast, or audit score alone is not visual approval.
@@ -55,8 +55,9 @@ Non-negotiables:
 Output contract:
 
 - The **DIRECTION block** (see the skill for its exact shape): numbered lines, each with
-  the number it decides — visual thesis; first/second/third focal points and their
-  hierarchy mechanisms; semantic roles for materials, values, and accents; selected route
+  the number it decides — visual thesis; primary/secondary/tertiary focal targets in
+  noticing order, hierarchy mechanisms, supporting/subordinate elements and collision
+  winners; semantic roles and scope for materials, values, and accents; selected route
   plus rejected alternatives when direction was open; palette row ids and computed ratios;
   the Type floor in % and px at the reference resolution; the input map; timing table in
   ms; scale steps and conversion rule; and register rows with owner and status.

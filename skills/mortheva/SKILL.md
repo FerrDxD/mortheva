@@ -11,7 +11,7 @@ license: Apache-2.0
 compatibility: Requires Python 3.x for scripts/search.py and scripts/build_data.py, and the FigCraft desktop app with its MCP server (127.0.0.1:7979 by default) for builds.
 metadata:
   author: Maulana Ferdi
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Mortheva
@@ -34,7 +34,7 @@ These are the contract. They are not style preferences.
 
 - **The brief wins.** Honour pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with an anti-pattern. Redirecting a clear brief toward your taste is failure.
 - **Thesis before tokens.** Before searching palettes or choosing a ready-made art-direction row, write a visual thesis for this game and screen: one sentence naming the intended player feeling, the visual idea that carries it, and the resulting focal hierarchy. Then give that thesis a visible consequence in composition, value, color roles, material, or type. A mood adjective without a design consequence is not a thesis. Search data verifies and informs choices; it must not choose the direction for you.
-- **Make hierarchy deliberate.** State the first, second, and third thing the player should notice, and name the mechanism that makes each level distinct (scale, position, value, color, shape, or whitespace). Each accent must have a semantic job. If several elements compete for first attention, resolve the hierarchy before building.
+- **Make hierarchy deliberate and testable.** State the primary, secondary, and tertiary focal targets in the order the player should notice them. For each, name the visual mechanism that creates that rank (scale, position, value, color, shape, or whitespace) and what nearby elements must do to support it. Assign every accent a semantic role and a scope; decorative accent use is not a role. Before building, identify likely focal collisions and specify which target wins. In the rendered review, check the actual screenshot against that order at the reference scale and at a reduced thumbnail/10-foot view; if two levels compete or the order changes, revise the direction or mock rather than declaring hierarchy by intent.
 - **Explore, then commit.** When the brief leaves visual direction open, sketch three materially different routes before selecting one. Vary the underlying visual idea—not just hue names. For each route, state its thesis, dominant material/value structure, accent role, and one risk. Recommend one against the brief and screen purpose; record why the others lost. If the brief already pins a direction, do not invent alternatives merely to satisfy this step: state the thesis that makes the committed direction work.
 - **Rules are guardrails, not art direction.** Contrast, legibility, input, motion, and conformance floors are hard constraints. “Safe”, “neutral”, “balanced”, and “harmonious” are not default goals. When a preferred choice fails a floor, preserve the thesis and change the implementation mechanism (e.g. reading plate, boundary, or state encoding) before neutralizing the whole palette.
 - **Use restraint with intent.** Strong art direction is not maximal saturation or more colors. Prefer a small palette with explicit roles, but allow the focal moment to break the quiet when the thesis earns it. No accent, texture, or contrast jump is decorative by default: name its job or remove it.
@@ -113,6 +113,7 @@ A line without its number is a mood. Ophelia reports an unexecutable line as `PA
 - [ ] Assumption register written, every invented fact with an owner.
 - [ ] Visual thesis names the player feeling, visual idea, and focal hierarchy; the thesis has a visible consequence in the design.
 - [ ] First/second/third attention order is explicit, with a distinct hierarchy mechanism for each; each accent has a named role.
+- [ ] Each focal level names its supporting and subordinate elements; likely collisions have a stated winner and an adjustment path.
 - [ ] If direction was open, three materially distinct routes were compared and one selected with rejection reasons; if pinned, the thesis explains the committed direction without redirecting it.
 - [ ] Art direction row cited by id, with its world/surface/motion rules in the bible.
 - [ ] Every brief surface has the nine mode lines; no surface could be a webpage.
@@ -128,7 +129,7 @@ A line without its number is a mood. Ophelia reports an unexecutable line as `PA
 - [ ] Conformance register: no blank cells, no `OPEN` without owner + resolution condition.
 - [ ] Every cited standard verified this session, or the ID cell left blank and marked.
 - [ ] FigCraft gate passed: screenshot seen, bounds numbers, audit score by id, assert result (a throw with the refusal rationale for each rule driving the score), dark mode — and for a dark-first title the second mode is High Contrast, audited, because the base mode cannot surface 1:1-on-white pairs.
-- [ ] Visual review names the actual first/second/third focal points in the screenshot, checks each against the thesis, and flags competing accents or unexplained hierarchy shifts; a clean layout alone does not pass.
+- [ ] Visual review names the actual primary/secondary/tertiary focal points in the screenshot, checks their order against the thesis at reference and thumbnail/10-foot views, and flags competing accents or unexplained hierarchy shifts; a clean layout alone does not pass.
 - [ ] *(Ophelia)* Override line reported: which `hyperboreas` defaults the direction overrode, and to what values.
 - [ ] *(Ophelia)* Every unexecutable direction line is `PARTIAL` with the quoted words — never a silent substitution.
 - [ ] The mock saved and exported; an engine-law violation is reported, not absorbed.
