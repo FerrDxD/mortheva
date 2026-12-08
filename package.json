@@ -1,6 +1,6 @@
 {
   "name": "mortheva",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "mortheva - game interface and art-direction design system: HUD and menu patterns, 10-foot sizing, controller input parity, motion safety, an accessibility conformance register, and searchable game design data. Ships with the Thalia director agent.",
   "keywords": [
     "agent-skills",

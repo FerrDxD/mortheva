@@ -1,8 +1,9 @@
 # mortheva
 
-**Game interface and art direction, decided with numbers.**
+**Game interface and art direction, led by a visual thesis and verified with numbers.**
 
-A design system for game UI: HUD and menu surfaces, art direction, colour and
+A design system for game UI: a visual thesis and focal hierarchy before palette
+selection, HUD and menu surfaces, art direction, colour and
 typography, motion and feedback, 10-foot sizing, controller input parity, and an
 accessibility conformance register that survives a certification review.
 
@@ -11,6 +12,9 @@ Two ideas hold it together:
 - **The player is inside the work, not visiting a page.** Every surface is an
   object in the fiction — a menu is a dossier cover, a HUD is a desk kit, a board
   is a cork board.
+- **Direction before data.** Thalia starts from the intended player feeling and
+  the visual idea that carries it. Searchable palettes and patterns test and sharpen
+  that direction; they do not replace the art-direction decision.
 - **Every number is measured, not asserted.** Contrast ratios are computed by a
   build script that fails when a palette breaks its floor. A type floor is a
   fraction of screen height at the reference resolution, because "12px" with no
@@ -22,7 +26,7 @@ Two ideas hold it together:
 
 | File | Goes to | What it is |
 |---|---|---|
-| `skills/mortheva/SKILL.md` | `<config>/skills/mortheva/SKILL.md` | The skill: hard rules, workflow, gate, DoD |
+| `skills/mortheva/SKILL.md` | `<config>/skills/mortheva/SKILL.md` | The skill: visual thesis, hard rules, workflow, gate, DoD |
 | `skills/mortheva/references/modes.md` | `…/references/modes.md` | The four game surfaces, and the nine lines each declares |
 | `skills/mortheva/references/craft-floor.md` | `…/references/craft-floor.md` | The quality floor and the defaults to refuse |
 | `skills/mortheva/references/conformance.md` | `…/references/conformance.md` | Register contract, the four review killers, the type floor table |
@@ -107,6 +111,9 @@ python scripts/search.py "<genre> <mood> <keywords>" --design-system -p "<Projec
 
 ## What the skill contains
 
+- **Visual thesis** — player feeling, authored visual idea, focal hierarchy, and
+  semantic color/material roles before palette search. Open briefs compare three
+  genuinely different routes; pinned briefs are articulated without redirection.
 - **Modes** — the four game surfaces (Menu/Persuade, HUD/Operate, Narrative/Read,
   World/Experience) and the nine lines every surface must declare.
 - **Craft floor** — checks on the built result (contrast, type floor, 10-foot

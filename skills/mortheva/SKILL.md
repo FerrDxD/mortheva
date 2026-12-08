@@ -11,12 +11,12 @@ license: Apache-2.0
 compatibility: Requires Python 3.x for scripts/search.py and scripts/build_data.py, and the FigCraft desktop app with its MCP server (127.0.0.1:7979 by default) for builds.
 metadata:
   author: Maulana Ferdi
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Mortheva
 
-Game interface and art-direction design system, built from two disciplines that were proven on the web and re-grounded for games: **craft floor** (verify by looking, refuse the category's defaults, the brief wins) and **searchable design intelligence** (one query contract, computed numbers, a conformance register with owners).
+Game interface and art-direction design system, built from two disciplines that were proven on the web and re-grounded for games: **authored visual direction** (a thesis and hierarchy before palette selection), **craft floor** (verify by looking, refuse the category's defaults, the brief wins), and **searchable design intelligence** (one query contract, computed numbers, a conformance register with owners).
 
 **Core principle: the player is inside the work, not visiting a page.** Every surface is an object in the fiction, and every number is measured — contrast computed, timings in milliseconds, sizes as a fraction of screen height.
 
@@ -33,6 +33,11 @@ These are the contract. They are not style preferences.
 ## How to design
 
 - **The brief wins.** Honour pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with an anti-pattern. Redirecting a clear brief toward your taste is failure.
+- **Thesis before tokens.** Before searching palettes or choosing a ready-made art-direction row, write a visual thesis for this game and screen: one sentence naming the intended player feeling, the visual idea that carries it, and the resulting focal hierarchy. Then give that thesis a visible consequence in composition, value, color roles, material, or type. A mood adjective without a design consequence is not a thesis. Search data verifies and informs choices; it must not choose the direction for you.
+- **Make hierarchy deliberate.** State the first, second, and third thing the player should notice, and name the mechanism that makes each level distinct (scale, position, value, color, shape, or whitespace). Each accent must have a semantic job. If several elements compete for first attention, resolve the hierarchy before building.
+- **Explore, then commit.** When the brief leaves visual direction open, sketch three materially different routes before selecting one. Vary the underlying visual idea—not just hue names. For each route, state its thesis, dominant material/value structure, accent role, and one risk. Recommend one against the brief and screen purpose; record why the others lost. If the brief already pins a direction, do not invent alternatives merely to satisfy this step: state the thesis that makes the committed direction work.
+- **Rules are guardrails, not art direction.** Contrast, legibility, input, motion, and conformance floors are hard constraints. “Safe”, “neutral”, “balanced”, and “harmonious” are not default goals. When a preferred choice fails a floor, preserve the thesis and change the implementation mechanism (e.g. reading plate, boundary, or state encoding) before neutralizing the whole palette.
+- **Use restraint with intent.** Strong art direction is not maximal saturation or more colors. Prefer a small palette with explicit roles, but allow the focal moment to break the quiet when the thesis earns it. No accent, texture, or contrast jump is decorative by default: name its job or remove it.
 - **Split the art note from the readability floor.** The world is free to be dim; the reading surface is not. Measure the reading surface only.
 - **One material per surface.** Paper, desk, void, or a world object — never two on one plate.
 - **Never cite a guideline ID you did not verify this session.** Name the standard and its scope, verify the number against the live document, and leave the cell blank when you cannot reach it.
@@ -59,12 +64,13 @@ Contract — the same discipline that keeps a design honest:
 The skill spans two agents. **Thalia owns the direction (steps 0–4); Ophelia owns the build (steps 5–6).** That split is what keeps the numbers alive: a direction decided in prose and rebuilt from memory loses them.
 
 0. **Assumption register** *(Thalia)*. Resolution, safe area, target consoles, locale, save model, horror-tolerance axes. Nothing is silently defaulted.
-1. **Art direction** *(Thalia)*. `--design-system` with the genre and mood; take the world rule, surface rule, motion rule and the anti-pattern list verbatim.
-2. **Surfaces** *(Thalia)*. For each surface in the brief, `--domain hud` for its pattern rows, then write the nine lines from `references/modes.md`.
-3. **Craft floor** *(Thalia)*. Read `references/craft-floor.md` before signing the direction; `references/conformance.md` for the register contract.
-4. **Conformance register** *(Thalia)*. `--domain conformance`, then fill the row cells. This is the direction's evidence.
-5. **Mock** *(Ophelia)*. FigCraft, one document, `document:` pinned, saved. Engine laws and command shapes: `references/engine-laws.md`, `references/commands.md`.
-6. **Gate** *(Ophelia, with Thalia looking)*. The FigCraft gate plus the register review. Thalia may read the screenshot and the audit and issue a DIRECTION-2; the parent dispatches each hop — Thalia and Ophelia do not call each other.
+1. **Visual thesis** *(Thalia)*. Before searching, write the game/screen thesis, the focal hierarchy (1st/2nd/3rd and the mechanism for each), and the color/material roles. If the brief leaves direction open, generate and compare three distinct routes; if it is pinned, articulate its thesis without redirecting it. Record the selected route and rejected alternatives with reasons.
+2. **Art direction research** *(Thalia)*. Use `--design-system` and targeted data searches to test and sharpen the chosen thesis. The art-direction row is a reference, never a substitute for the thesis. Take the compatible world rule, surface rule, motion rule and anti-pattern list; if a row conflicts with the brief or thesis, explain the conflict and preserve the brief.
+3. **Surfaces** *(Thalia)*. For each surface in the brief, `--domain hud` for its pattern rows, then write the nine lines from `references/modes.md`. Show how the thesis and hierarchy survive on each surface.
+4. **Craft floor** *(Thalia)*. Read `references/craft-floor.md` before signing the direction; `references/conformance.md` for the register contract. Diagnose any failed floor at the smallest affected role/surface; do not flatten the whole system to solve one local contrast problem.
+5. **Conformance register** *(Thalia)*. `--domain conformance`, then fill the row cells. This is the direction's evidence, not a replacement for its visual argument.
+6. **Mock** *(Ophelia)*. FigCraft, one document, `document:` pinned, saved. Engine laws and command shapes: `references/engine-laws.md`, `references/commands.md`.
+7. **Gate** *(Ophelia, with Thalia looking)*. The FigCraft gate plus the register review. Thalia checks the rendered hierarchy and color roles against the thesis—not only layout, contrast, and completeness—and may read the screenshot and audit and issue a DIRECTION-2; the parent dispatches each hop — Thalia and Ophelia do not call each other.
 
 **The direction beats the builder's defaults.** A line in a Thalia direction block overrides a `hyperboreas` default on the same axis (type budget, grid, base sizes, contrast floors, font families, materials, radii). Ophelia's structural rules — one auto-layout root, explicit fills, component sets, the call discipline, the gate — are *how* to build, not *what*, and they hold.
 
@@ -105,6 +111,9 @@ A line without its number is a mood. Ophelia reports an unexecutable line as `PA
 ## Definition of done
 
 - [ ] Assumption register written, every invented fact with an owner.
+- [ ] Visual thesis names the player feeling, visual idea, and focal hierarchy; the thesis has a visible consequence in the design.
+- [ ] First/second/third attention order is explicit, with a distinct hierarchy mechanism for each; each accent has a named role.
+- [ ] If direction was open, three materially distinct routes were compared and one selected with rejection reasons; if pinned, the thesis explains the committed direction without redirecting it.
 - [ ] Art direction row cited by id, with its world/surface/motion rules in the bible.
 - [ ] Every brief surface has the nine mode lines; no surface could be a webpage.
 - [ ] The direction block is numbered and every line carries its number.
@@ -119,6 +128,7 @@ A line without its number is a mood. Ophelia reports an unexecutable line as `PA
 - [ ] Conformance register: no blank cells, no `OPEN` without owner + resolution condition.
 - [ ] Every cited standard verified this session, or the ID cell left blank and marked.
 - [ ] FigCraft gate passed: screenshot seen, bounds numbers, audit score by id, assert result (a throw with the refusal rationale for each rule driving the score), dark mode — and for a dark-first title the second mode is High Contrast, audited, because the base mode cannot surface 1:1-on-white pairs.
+- [ ] Visual review names the actual first/second/third focal points in the screenshot, checks each against the thesis, and flags competing accents or unexplained hierarchy shifts; a clean layout alone does not pass.
 - [ ] *(Ophelia)* Override line reported: which `hyperboreas` defaults the direction overrode, and to what values.
 - [ ] *(Ophelia)* Every unexecutable direction line is `PARTIAL` with the quoted words — never a silent substitution.
 - [ ] The mock saved and exported; an engine-law violation is reported, not absorbed.
